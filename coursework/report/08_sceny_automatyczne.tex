@@ -1,0 +1,38 @@
+\section{Sceny automatyczne}
+Sceny automatyczne ustawia się na ekranie \blok{Edytuj scenę}. U~góry są pola \blok{Nazwa sceny} i~\blok{Labels \& Homes} (u~nas \blok{My Home}) oraz przełącznik \blok{Włączona}. W~części \blok{Jeżeli} z~opcją \blok{spełniony dowolny warunek} dodaje się warunek. W~części \blok{To} z~podpisem \blok{wykonaj działania} dodaje się działanie, które scena ma wykonać. Na dole jest pole \blok{Okres działania}, u~nas ustawione na 24~godziny. Scenę zapisuje przycisk \blok{Zapisz}. Wszystkie nasze sceny automatyczne mają taki sam układ ekranu.
+
+\zrzut{r15_power_double_off}{0.485}{Scena \kod{Power double off}: POWR2 \blok{wł.} → DUALR2, oba kanały \blok{wył.}}
+
+\subsection{Jeden przycisk – dwa urządzenia}
+W~instrukcji jest zadanie dodania sceny, w~której jeden przycisk na urządzeniu steruje dwoma urządzeniami. Dodaliśmy w~tym celu scenę \kod{Power double off} (rys.~\ref{rys:r15_power_double_off}). Warunkiem w~części \blok{Jeżeli} jest stan \blok{wł.} przekaźnika POWR2. W~części \blok{To} jest działanie dla DUALR2, czyli wyłączenie obu kanałów (\blok{Kanał~1} \blok{wył.}, \blok{Kanał~2} \blok{wył.}). Włączenie POWR2, np. przyciskiem na obudowie, wyłącza oba kanały DUALR2.
+
+Działanie sceny widać na dwóch zrzutach ekranu \blok{My Home}, zrobionych w~tej samej minucie. Przed sceną POWR2 był wyłączony, a~oba kanały DUALR2 włączone (rys.~\ref{rys:r16a_stan_przed}). Po włączeniu POWR2 oba kanały DUALR2 się wyłączyły (rys.~\ref{rys:r16b_stan_po}). Scena zadziałała. W~dzienniku scen jest kilka udanych wykonań \kod{Power double off} (podrozdział~\ref{sub:dziennik}).
+
+\zdjeciapara{r16a_stan_przed}{Przed sceną – POWR2 wyłączony, oba kanały DUALR2 włączone}{zrzut ekranu z~aplikacji eWeLink.}{r16b_stan_po}{Po scenie – POWR2 włączony, oba kanały DUALR2 wyłączone}{zrzut ekranu z~aplikacji eWeLink.}
+
+Instrukcja kazała też zaobserwować sterowanie przyciskiem urządzenia i~przyciskiem w~aplikacji. Oba sposoby działały tak samo. Przekaźnik przełączał się zarówno przyciskiem na obudowie, jak i~w~aplikacji, a~stan w~aplikacji się zmieniał. Sceny uruchamiały się w~obu przypadkach. Scena reaguje na sam stan przekaźnika, bez względu na to, którym przyciskiem go zmieniono.
+
+\subsection{Wschód i~zachód słońca}
+Do sterowania zależnego od wschodu i~zachodu słońca dodaliśmy dwie sceny automatyczne: \kod{Sunset OFF} i~\kod{Sunrise ON}. Na liście scen są w~części \blok{Auto}, pod czterema scenami ręcznymi z~części \blok{Manual} (rys.~\ref{rys:r13_sceny_auto}). Sceny ręczne opisaliśmy w~rozdziale~\ref{sec:reczne}. Przełączniki przy obu scenach automatycznych są włączone, więc sceny były aktywne.
+
+\zrzut{r13_sceny_auto}{0.485}{Lista scen – sceny ręczne (\blok{Manual}) oraz \kod{Sunset OFF} i~\kod{Sunrise ON} (\blok{Auto})}
+
+Scena \kod{Sunset OFF} ma warunek \blok{Zachód słońca} dla lokalizacji Lublin, a~jej działanie to POWR2 \blok{wył.} (rys.~\ref{rys:r14a_sunset_off}). Scena \kod{Sunrise ON} ma warunek \blok{Wschód słońca}, też dla Lublina, i~działanie POWR2 \blok{wł.} (rys.~\ref{rys:r14b_sunrise_on}). Pozostałe pola są takie same jak w~scenie \kod{Power double off}. Wyniku tych scen nie mamy na zrzutach, a~w~widocznej części dziennika scen nie ma ich wykonań. Taki warunek przydaje się np. do oświetlenia zewnętrznego: włącza się je o~zachodzie, a~wyłącza o~wschodzie.
+
+\zdjeciapara{r14a_sunset_off}{Scena \kod{Sunset OFF}: zachód słońca w~Lublinie → POWR2 \blok{wył.}}{zrzut ekranu z~aplikacji eWeLink.}{r14b_sunrise_on}{Scena \kod{Sunrise ON}: wschód słońca w~Lublinie → POWR2 \blok{wł.}}{zrzut ekranu z~aplikacji eWeLink.}
+
+\subsection{Scena według własnego pomysłu – powiadomienie}
+Jako scenę według własnego pomysłu dodaliśmy \kod{Notification} (rys.~\ref{rys:r17a_scena_notification}). Ma ten sam warunek co \kod{Power double off}, czyli stan \blok{wł.} przekaźnika POWR2. Działaniem jest \blok{Powiadomienie push} o~treści \kod{Hej}. Pomysł był prosty: dostajemy na telefon powiadomienie, kiedy ktoś włączy przekaźnik.
+
+Po włączeniu POWR2 pojawiło się na telefonie powiadomienie od eWeLink z~dopiskiem \blok{teraz} (rys.~\ref{rys:r17b_powiadomienie}). Miało tytuł „Notification – wykonano” i~treść „Hej”, więc scena zadziałała.
+
+\zdjeciapara{r17a_scena_notification}{Scena \kod{Notification}: POWR2 \blok{wł.} → powiadomienie push \kod{Hej}}{zrzut ekranu z~aplikacji eWeLink.}{r17b_powiadomienie}{Powiadomienie na telefonie: „Notification – wykonano”, „Hej”}{zrzut ekranu z~aplikacji eWeLink.}
+
+Po dodaniu nowej sceny część \blok{Auto} zawierała \kod{Notification}, \kod{Sunset OFF} i~\kod{Sunrise ON} (rys.~\ref{rys:r18a_sceny_z_notification}). Na późniejszym zrzucie część \blok{Auto} zaczyna się już od \kod{Power double off}. Pod tą sceną są \kod{Notification} i~\kod{Sunset OFF} (rys.~\ref{rys:r18b_sceny_z_power}). Lista jest tu przewinięta, więc z~części \blok{Manual} widać tylko fragment.
+
+\zdjeciapara{r18a_sceny_z_notification}{Lista scen po dodaniu \kod{Notification}}{zrzut ekranu z~aplikacji eWeLink.}{r18b_sceny_z_power}{Późniejsza lista scen z~\kod{Power double off}}{zrzut ekranu z~aplikacji eWeLink.}
+
+\subsection{Dziennik scen}\label{sub:dziennik}
+Wykonania scen aplikacja zapisuje w~dzienniku scen \blok{Scene Logs} (rys.~\ref{rys:r19_dziennik_scen}). Każdy wpis ma nazwę sceny, godzinę wykonania i~wynik. W~widocznej części dziennika są tylko sceny \kod{Power double off} i~\kod{Notification}. Wszystkie wpisy mają wynik „Successful”, czyli udane wykonanie. Razem jest to kilka udanych wykonań obu scen w~ciągu paru minut.
+
+\zrzut{r19_dziennik_scen}{0.485}{Dziennik scen \blok{Scene Logs} – udane wykonania \kod{Power double off} i~\kod{Notification}}
