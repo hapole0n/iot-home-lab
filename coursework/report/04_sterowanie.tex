@@ -1,0 +1,18 @@
+\section{Sterowanie przekaźnikami z~aplikacji}
+Po parowaniu sprawdziliśmy, czy przekaźniki reagują na polecenia z~aplikacji i~na odwrót. Stan przekaźnika widać w~aplikacji oraz na diodach przy znaku Wi-Fi na obudowie. Przekaźniki przełączaliśmy w~aplikacji i~przyciskami na obudowach.
+
+\subsection{Przekaźnik POWR2}
+Ekran przekaźnika POWR2 ma u~góry wyniki pomiaru: \blok{Moc} [W], \blok{Prąd} [A] i~\blok{Napięcie} [V]. Na środku jest duży przycisk włączania, a~na dole przyciski \blok{Zużycie}, \blok{Harmonogram}, \blok{Timer} i~\blok{Timer cykliczny}. Na rys.~\ref{rys:r05a_powr2_wylaczony} przekaźnik jest wyłączony. Ekran jest ciemny, przycisk szary, a~na obudowie POWR2 świeci się tylko niebieska dioda. Po włączeniu przekaźnika w~aplikacji ekran zrobił się jasny, a~przycisk niebieski (rys.~\ref{rys:r05b_powr2_wlaczony}). Na obudowie POWR2 świeciły się wtedy dwie diody: czerwona i~niebieska.
+
+\zdjeciapara{r05a_powr2_wylaczony}{POWR2 wyłączony – ciemny ekran, na obudowie tylko niebieska dioda}{zdjęcie własne.}{r05b_powr2_wlaczony}{POWR2 włączony – jasny ekran, na obudowie czerwona i~niebieska dioda}{zdjęcie własne.}
+
+Na rys.~\ref{rys:r06_diody_i_pomiar} widać z~bliska obudowy obu przekaźników i~wyniki pomiaru przy włączonym POWR2. Aplikacja pokazywała 0,00~W, 0,00~A i~232,41~V. Moc i~prąd były równe zeru, bo do wyjścia nie było podłączonego obciążenia i~przez wyjście nie płynął prąd. Przekaźnik mierzył tylko napięcie sieci, ok.~232~V.
+
+\zdjecie{r06_diody_i_pomiar}{1.0}{Diody na obudowach i~pomiar przy włączonym POWR2: 0,00~W, 0,00~A, 232,41~V}
+
+\subsection{Przekaźnik DUALR2}
+Przekaźnikiem DUALR2 sterowaliśmy dwoma przełącznikami na liście \blok{My Home}: \blok{Kanał~1} i~\blok{Kanał~2}. Sprawdziliśmy trzy ustawienia: oba kanały włączone, tylko kanał~1 i~tylko kanał~2 (rys.~\ref{rys:r07a_dualr2_oba}, \ref{rys:r07b_dualr2_kanal1} i~\ref{rys:r07c_dualr2_kanal2}). POWR2 był w~tym czasie włączony, więc na jego obudowie świeciły się dwie diody: czerwona i~niebieska. Na obudowie DUALR2 oprócz niebieskiej diody świeciła się druga dioda przy znaku Wi-Fi. Przy włączonym kanale~1 była czerwona, a~przy włączonym kanale~2 zielona. Przy obu włączonych kanałach dioda miała kolor żółtawy, a~na zdjęciu wygląda na żółtozieloną.
+
+\trzyrysunki{r07a_dualr2_oba}{Oba kanały włączone}{zdjęcie własne.}{r07b_dualr2_kanal1}{Włączony kanał~1}{zdjęcie własne.}{r07c_dualr2_kanal2}{Włączony kanał~2}{zdjęcie własne.}
+
+Na każdym zdjęciu położenie przełączników w~aplikacji zgadzało się z~diodami na obudowach. Działało to też w~drugą stronę: przekaźnik przełączał się przyciskiem na obudowie, a~stan w~aplikacji się zmieniał. Tak sprawdziliśmy działanie „na odwrót”, o~które prosiła instrukcja. Po kolorze diody DUALR2 od razu widać, który kanał jest włączony.
