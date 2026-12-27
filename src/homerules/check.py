@@ -273,3 +273,10 @@ def check(plan: Plan, start: dt.date, days: int = 365) -> list[Finding]:
     found = conflicts(plan, a, b) + order_changes(plan, start, days) + loops(plan, start) + twice(plan) + idle(plan, a)
     found = [f for f in found if not _said_already(f, found)]
     return sorted(found, key=lambda f: ("error", "warning", "note").index(f.level))
+
+
+def summary(plan: Plan, found: list[Finding], days: int = 365) -> str:
+    """The last line of a check: how many findings of every level."""
+    n = {level: sum(f.level == level for f in found) for level in ("error", "warning", "note")}
+    counts = ", ".join(f"{k} {level}{'' if k == 1 else 's'}" for level, k in n.items())
+    return f"{len(plan.rules)} rules, {days} days: {counts}"

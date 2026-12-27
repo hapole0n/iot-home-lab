@@ -24,6 +24,7 @@ from PIL import Image, ImageFilter  # noqa: E402
 from scene import SKY, House, _mix  # noqa: E402
 
 from homerules import check, load, sun  # noqa: E402
+from homerules.check import summary  # noqa: E402
 from homerules.engine import Home, spans  # noqa: E402
 
 ASSETS = ROOT / "docs/assets"
@@ -231,8 +232,7 @@ def conflict():
         f"{f.level}   {f.kind} {' + '.join(f.rules)}",
         *textwrap.wrap(f.text, 60, initial_indent="    ", subsequent_indent="    "),
     ]
-    levels = [sum(x.level == level for x in found) for level in ("error", "warning", "note")]
-    out.append(f"{len(bad.rules)} rules, 365 days: {levels[0]} errors, {levels[1]} warnings, {levels[2]} note")
+    out.append(summary(bad, found))
     for _ in range(9):
         yield (
             frame(
@@ -278,7 +278,7 @@ def conflict():
     out[:] = [
         "C:\\HOME>homerules check evening-fixed.rules",
         "",
-        f"{len(good.rules)} rules, 365 days: 0 errors, 0 warnings, 1 note",
+        summary(good, check(good, dt.date(2027, 1, 1))),
     ]
     for i in range(26):  # repaired
         when = at(21, 59, 0) + dt.timedelta(seconds=80 * i)

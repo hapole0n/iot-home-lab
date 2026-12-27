@@ -8,7 +8,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 from . import sun
-from .check import check
+from .check import check, summary
 from .engine import Home, energy, spans
 from .powercut import MEMORIES, table
 from .rules import Plan, RuleError, load
@@ -75,10 +75,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "check":
         found = check(plan, a.start, a.days)
         print("\n".join(map(str, found)) or "nothing found")
-        n = {level: sum(f.level == level for f in found) for level in ("error", "warning", "note")}
-        counts = ", ".join(f"{k} {level}{'' if k == 1 else 's'}" for level, k in n.items())
-        print(f"\n{len(plan.rules)} rules, {a.days} days: {counts}")
-        return 1 if n["error"] else 0
+        print("\n" + summary(plan, found, a.days))
+        return 1 if any(f.level == "error" for f in found) else 0
     if a.cmd == "day":
         print("\n".join(day_lines(plan, a.start)))
     elif a.cmd == "cut":
