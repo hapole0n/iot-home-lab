@@ -87,7 +87,7 @@ def main(folder: str) -> None:
         im = remove_print(cv2.imread(str(Path(folder) / f"{name}.jpg")), boxes)
         for corners in screens:
             smooth(im, corners)
-        cv2.imwrite(str(OUT / f"{new}.jpg"), im[640:1790], [cv2.IMWRITE_JPEG_QUALITY, 88])
+        cv2.imwrite(str(OUT / f"{new}.jpg"), im[560:1790], [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
 if __name__ == "__main__":
