@@ -36,12 +36,14 @@ def reference(day: dt.date, rising: bool) -> dt.datetime:
 
 def sun_numbers() -> dict:
     days = [dt.date(2027, 1, 1) + dt.timedelta(days=i) for i in range(365)]
-    diff = [abs((sun.event(d, LAT, LON, r) - reference(d, r)).total_seconds()) for d in days for r in (True, False)]
+    signed = [(sun.event(d, LAT, LON, r) - reference(d, r)).total_seconds() for d in days for r in (True, False)]
+    diff = [abs(x) for x in signed]
     length = {d: (sun.sunset(d, LAT, LON) - sun.sunrise(d, LAT, LON)).total_seconds() for d in days}
     longest, shortest = max(length, key=length.get), min(length, key=length.get)
     return {
         "compared_events": len(diff),
         "largest_difference_s": round(max(diff), 1),
+        "from_to_s": [round(min(signed), 1), round(max(signed), 1)],
         "mean_difference_s": round(sum(diff) / len(diff), 1),
         "longest_day": [str(longest), str(dt.timedelta(seconds=round(length[longest])))],
         "shortest_day": [str(shortest), str(dt.timedelta(seconds=round(length[shortest])))],
@@ -84,6 +86,7 @@ def garden() -> dict:
         "to": f"{home.local(long[-1][0]):%Y-%m-%d}",
         "hours_in_long_nights": round(sum(b - a for a, b in long) / 3600),
         "hours_all_year": round(sum(b - a for a, b in on) / 3600),
+        "hours_other_days": round(sum(b - a for a, b in on if b - a <= 6 * 3600) / 3600),
         "kwh": round(kwh, 2),
     }
 
