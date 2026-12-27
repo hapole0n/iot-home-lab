@@ -1,0 +1,262 @@
+{
+ "note": "simulated unless the key says measured or assumed; measured values were read from the application in class on 2026-11-30",
+ "measured_in_class": {
+  "voltage_v": [
+   232.41,
+   231.77
+  ],
+  "power_w": 0.0,
+  "current_a": 0.0,
+  "log_entries": 9
+ },
+ "assumed": {
+  "price_pln_per_kwh": 1.1,
+  "lamp_w": 9,
+  "year": 2027
+ },
+ "checker": {
+  "evening": {
+   "rules": 13,
+   "findings": [
+    [
+     "error",
+     "conflict",
+     [
+      "Bedtime",
+      "Dog walk"
+     ],
+     "both switch porch at 22:00, first on 2027-01-01, on 365 days of the year; on 365 of them the last command decides, and nobody knows which one is last"
+    ],
+    [
+     "error",
+     "order",
+     [
+      "Bedtime",
+      "Garden light"
+     ],
+     "on 338 days Garden light comes before Bedtime, on 27 days (12.06 to 08.07) it is the other way round, relay garden"
+    ],
+    [
+     "error",
+     "loop",
+     [
+      "Stairs saver",
+      "Never dark"
+     ],
+     "the circle never stops: Stairs saver -> Never dark -> Stairs saver; 39 switches in 3610 s until the test stopped it"
+    ],
+    [
+     "warning",
+     "conflict",
+     [
+      "Bedtime",
+      "Garden light"
+     ],
+     "both switch garden at 21:59, first on 2027-06-10, on 6 days of the year"
+    ],
+    [
+     "warning",
+     "conflict",
+     [
+      "Never dark",
+      "Stairs saver"
+     ],
+     "both switch stairs at 17:03, first on 2027-01-01, on 261 days of the year"
+    ],
+    [
+     "warning",
+     "twice",
+     [
+      "Warm morning",
+      "Warm bathroom"
+     ],
+     "the same rule was added twice (lines 17 and 18)"
+    ],
+    [
+     "warning",
+     "useless",
+     [
+      "Warm bathroom"
+     ],
+     "it ran 261 times and never changed anything, the relay was in that state already"
+    ],
+    [
+     "warning",
+     "never",
+     [
+      "Guests"
+     ],
+     "its date 2026-12-24 is not in the tested time"
+    ],
+    [
+     "note",
+     "never",
+     [
+      "Washer ready"
+     ],
+     "no rule sets it off, it waits for somebody at the button of washer"
+    ]
+   ]
+  },
+  "evening-fixed": {
+   "rules": 9,
+   "findings": [
+    [
+     "note",
+     "never",
+     [
+      "Washer ready"
+     ],
+     "no rule sets it off, it waits for somebody at the button of washer"
+    ]
+   ]
+  },
+  "class": {
+   "rules": 10,
+   "findings": [
+    [
+     "warning",
+     "useless",
+     [
+      "Schedule 15:12"
+     ],
+     "it ran 365 times and never changed anything, the relay was in that state already"
+    ],
+    [
+     "warning",
+     "never",
+     [
+      "Timer 15 h 17 min"
+     ],
+     "it is switched off in the application"
+    ],
+    [
+     "warning",
+     "useless",
+     [
+      "Power double off"
+     ],
+     "it ran 365 times and never changed anything, the relay was in that state already"
+    ]
+   ]
+  }
+ },
+ "class_log": {
+  "both": 9,
+  "only_engine": [
+   [
+    "15:36:40",
+    "Notification"
+   ],
+   [
+    "15:36:49",
+    "Notification"
+   ]
+  ],
+  "only_class": []
+ },
+ "class_year": {
+  "as_in_class": {
+   "hours_on": 4479,
+   "hours_on_in_the_dark": 0,
+   "kwh_9w_assumed": 40.3
+  },
+  "turned_round": {
+   "hours_on": 4273,
+   "hours_on_in_the_dark": 4273,
+   "kwh_9w_assumed": 38.5
+  }
+ },
+ "porch_22": {
+  "file_order": {
+   "porch_kwh": 10.8,
+   "porch_pln": 11.83,
+   "on_at_22_nights": 365,
+   "lit_after_22_s": 1,
+   "lit_after_22_december": "0:00:01"
+  },
+  "other_order": {
+   "porch_kwh": 77.1,
+   "porch_pln": 84.76,
+   "on_at_22_nights": 365,
+   "lit_after_22_s": 84388,
+   "lit_after_22_december": "23:30:00"
+  }
+ },
+ "garden_june": {
+  "long_nights": 27,
+  "from": "2027-06-12",
+  "to": "2027-07-08",
+  "hours_in_long_nights": 647,
+  "hours_all_year": 1569,
+  "kwh": 14.12
+ },
+ "power_cut_10_min": {
+  "porch": {
+   "off": {
+    "mean_h": 0.47,
+    "worst_h": 6.42,
+    "worst_cut": "2027-01-15 15:55",
+    "wrong_cuts": 53,
+    "cuts": 288
+   },
+   "on": {
+    "mean_h": 8.1,
+    "worst_h": 21.71,
+    "worst_cut": "2027-06-15 22:55",
+    "wrong_cuts": 235,
+    "cuts": 288
+   },
+   "last": {
+    "mean_h": 0.0,
+    "worst_h": 0.0,
+    "worst_cut": "2027-01-15 00:55",
+    "wrong_cuts": 0,
+    "cuts": 288
+   }
+  },
+  "garden": {
+   "off": {
+    "mean_h": 0.29,
+    "worst_h": 5.92,
+    "worst_cut": "2027-12-15 15:55",
+    "wrong_cuts": 33,
+    "cuts": 288
+   },
+   "on": {
+    "mean_h": 9.38,
+    "worst_h": 23.21,
+    "worst_cut": "2027-06-15 21:55",
+    "wrong_cuts": 255,
+    "cuts": 288
+   },
+   "last": {
+    "mean_h": 0.88,
+    "worst_h": 23.21,
+    "worst_cut": "2027-06-15 21:55",
+    "wrong_cuts": 14,
+    "cuts": 288
+   }
+  }
+ },
+ "sun": {
+  "compared_events": 730,
+  "largest_difference_s": 4.1,
+  "mean_difference_s": 1.3,
+  "longest_day": [
+   "2027-06-21",
+   "16:35:35"
+  ],
+  "shortest_day": [
+   "2027-12-22",
+   "7:52:19"
+  ],
+  "class_day_sunset": "15:26:03",
+  "next_sunrise": "07:11:41",
+  "next_sunset": "15:25:24"
+ },
+ "speed": {
+  "year_of_evening_rules_s": 0.74,
+  "log_lines": 27817
+ }
+}
