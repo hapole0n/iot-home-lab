@@ -29,6 +29,10 @@ In November 2026 our group set up two Wi-Fi relays in the laboratory of building
 
 ## The laboratory, played again
 
+![On the left a photo: both relays and the telephone, POWR2 is on after the schedule of 15:12. Below it the schedule and two timers. On the right the list of scenes and the scene log with nine lines](docs/assets/telephone.jpg)
+
+This is what our telephone showed, its language is Ukrainian. The status lines under the windows translate the main things.
+
 ![Above: screenshots and photos on a time axis from 15:05 to 15:40 with the schedule at 15:12 and the sunset at 15:26. Below: the scene log beside the log of the virtual home, two notifications are missing in the real log](docs/assets/class_log.png)
 
 The rules from the screenshots are in [examples/class.rules](examples/class.rules). The log gives eight moments when POWR2 was switched on, and in the same moments the button of the virtual POWR2 is pressed. All nine lines of the log follow from the rules. The virtual home also runs two scenes that the log does not have: "Notification" at 15:36:40 and 15:36:49. "Power double off" ran in these seconds, and both scenes wait for the same thing, that POWR2 is switched on. The screenshots do not say why the notification is missing.

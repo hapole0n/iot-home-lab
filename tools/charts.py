@@ -11,6 +11,9 @@ ROOT = Path(__file__).parent.parent
 sys.path[:0] = [str(ROOT / "tools/style")]
 
 import numpy as np  # noqa: E402
+from okna import Box  # noqa: E402
+from ostre import Ostry  # noqa: E402
+from PIL import Image  # noqa: E402
 from wykres import GOLD, GREEN, NAVY, RED, TEAL, okno, plt  # noqa: E402
 
 from homerules import load, sun  # noqa: E402
@@ -205,7 +208,33 @@ def sun_check() -> None:
     okno(fig, OUT / "sun.png", "sun.png", "sun", ["730 sunrises and sunsets"])
 
 
+def telephone() -> None:
+    """What was on the table and on the telephone: one photo and four screenshots from the report."""
+    s = Ostry(840, 458)
+    screens = ROOT / "coursework/screens"
+
+    def show(x, y, w, h, title, icon, status, path, rows=None):
+        c = s.window(x, y, w, h, title, icon, status=status)
+        b = Box(c.x + 1, c.y + 1, c.w - 2, c.h - 2)
+        im = Image.open(path).convert("RGB")
+        im = im.crop((0, rows[0], im.width, rows[1])) if rows else im
+        high = round(im.height * 2 * b.w / im.width)
+        page = Image.new("RGB", (2 * b.w, 2 * b.h), (244, 246, 250))
+        page.paste(im.resize((2 * b.w, high), Image.LANCZOS), (0, 0))
+        s.foto(b, page)
+
+    text = "15:13, the schedule has switched POWR2 on: 0 W, 0 A, 231.77 V"
+    show(8, 8, 420, 239, "POWR2 after 15:12", "camera_photo", text, OUT / "photos/after_schedule.jpg", (0, 895))
+    show(8, 253, 207, 197, "schedule", "window", "every day, 15:12, on", screens / "r08b_harmonogram.jpg", (240, 1130))
+    show(
+        221, 253, 207, 197, "timers", "window", "off in 15 h 17 min, on in 1 min", screens / "r10_timery.jpg", (0, 832)
+    )
+    show(434, 8, 196, 442, "scenes", "house", "4 by hand, sunset, sunrise", screens / "r13_sceny_auto.jpg")
+    show(636, 8, 196, 442, "scene log", "notepad", "9 lines, all successful", screens / "r19_dziennik_scen.jpg")
+    Image.fromarray(s.gotowa()).save(OUT / "telephone.jpg", quality=90, optimize=True)
+
+
 if __name__ == "__main__":
-    for f in (class_log, day, sun_check, power_cut):
+    for f in (telephone, class_log, day, sun_check, power_cut):
         f()
         print(f.__name__)

@@ -29,6 +29,10 @@ W listopadzie 2026 nasza grupa uruchomiła w laboratorium systemów zarządzania
 
 ## Zajęcia odtworzone w programie
 
+![Po lewej zdjęcie: oba przekaźniki i telefon, POWR2 włączony po harmonogramie z 15:12. Pod nim harmonogram i dwa timery. Po prawej lista scen i dziennik scen z dziewięcioma wpisami](docs/assets/telephone.jpg)
+
+To pokazywał nasz telefon, ustawiony na język ukraiński. Najważniejsze rzeczy są opisane po angielsku w paskach pod oknami.
+
 ![U góry zrzuty ekranu i zdjęcia na osi czasu od 15:05 do 15:40, z harmonogramem o 15:12 i zachodem słońca o 15:26. Na dole dziennik scen obok dziennika wirtualnego domu, w prawdziwym brakuje dwóch powiadomień](docs/assets/class_log.png)
 
 Reguły ze zrzutów ekranu są w pliku [examples/class.rules](examples/class.rules). W dzienniku widać osiem chwil, w których włączono POWR2, i w tych samych chwilach program naciska przycisk wirtualnego POWR2. Z reguł wynika wtedy wszystkie dziewięć wpisów dziennika. Wirtualny dom uruchamia też dwie sceny, których w dzienniku nie ma: "Notification" o 15:36:40 i 15:36:49. W tych samych sekundach zadziałała "Power double off", a obie sceny mają ten sam warunek, czyli włączenie POWR2. Ze zrzutów nie wynika, dlaczego powiadomienia brakuje.

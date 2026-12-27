@@ -40,6 +40,11 @@ PHOTOS = {
         [(242, 1007, 528, 1256), (710, 978, 958, 1232)],
         [[(1167, 805), (1624, 820), (1624, 954), (1167, 948)]],
     ),
+    "photo_10_powr2_po_harmonogramie": (
+        "after_schedule",
+        [(176, 1490, 500, 1762), (680, 1443, 948, 1712)],
+        [[(1158, 1316), (1272, 1312), (1274, 1352), (1160, 1354)]],
+    ),
 }
 
 
@@ -87,7 +92,8 @@ def main(folder: str) -> None:
         im = remove_print(cv2.imread(str(Path(folder) / f"{name}.jpg")), boxes)
         for corners in screens:
             smooth(im, corners)
-        cv2.imwrite(str(OUT / f"{new}.jpg"), im[560:1790], [cv2.IMWRITE_JPEG_QUALITY, 88])
+        rows = slice(1190, 2370) if new == "after_schedule" else slice(560, 1790)
+        cv2.imwrite(str(OUT / f"{new}.jpg"), im[rows], [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
 if __name__ == "__main__":

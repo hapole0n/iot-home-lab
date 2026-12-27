@@ -522,7 +522,7 @@ def drawn(name: str) -> tuple[Path, list[int]]:
 def webp(name: str) -> None:
     """Drawings without loss, photos with loss. img2webp belongs to the libwebp tools."""
     folder, ms = drawn(name)
-    how = ["-lossy", "-q", "82", "-m", "4"] if name == "relays" else ["-lossless", "-q", "40", "-m", "3"]
+    how = ["-lossy", "-q", "93", "-m", "5"] if name == "relays" else ["-lossless", "-q", "40", "-m", "3"]
     cmd = ["img2webp", "-loop", "0", "-kmin", "9", "-kmax", "17"]
     for i, m in enumerate(ms):
         cmd += ["-d", str(m), *how, str(folder / f"{i:03}.png")]
