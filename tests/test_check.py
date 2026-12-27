@@ -133,6 +133,7 @@ def test_power_cut_table():
         (["run", "examples/class.rules", "--from", "2026-12-01"], 0, "Sunrise ON"),
         (["day", "examples/class.rules"], 0, "powr2"),
         (["sun", "2026-11-30"], 0, "15:26"),
+        (["cut", "examples/evening-fixed.rules", "garden"], 0, "288 cuts, mean  0.88 h, worst 23.21 h"),
         (["check", "README.nothing"], 2, ""),
     ],
 )

@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "day":
         print("\n".join(day_lines(plan, a.start)))
     elif a.cmd == "cut":
-        rows = table(plan, a.relay, a.start.year, step=3)
+        rows = table(plan, a.relay, a.start.year)
         for m in MEMORIES:
             r = rows[m]
             print(
