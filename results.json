@@ -25,7 +25,7 @@
       "Bedtime",
       "Dog walk"
      ],
-     "both switch porch at 22:00, first on 2027-01-01, on 365 days of the year; on 365 of them the last command decides, and nobody knows which one is last"
+     "both switch porch at 22:00, on 365 days, the first is 2027-01-01; on 365 of them the order of the two commands decides whether it stays on"
     ],
     [
      "error",
@@ -47,38 +47,12 @@
     ],
     [
      "warning",
-     "conflict",
-     [
-      "Bedtime",
-      "Garden light"
-     ],
-     "both switch garden at 21:59, first on 2027-06-10, on 6 days of the year"
-    ],
-    [
-     "warning",
-     "conflict",
-     [
-      "Never dark",
-      "Stairs saver"
-     ],
-     "both switch stairs at 17:03, first on 2027-01-01, on 261 days of the year"
-    ],
-    [
-     "warning",
      "twice",
      [
       "Warm morning",
       "Warm bathroom"
      ],
      "the same rule was added twice (lines 17 and 18)"
-    ],
-    [
-     "warning",
-     "useless",
-     [
-      "Warm bathroom"
-     ],
-     "it ran 261 times and never changed anything, the relay was in that state already"
     ],
     [
      "warning",
@@ -256,7 +230,7 @@
   "next_sunset": "15:25:24"
  },
  "speed": {
-  "year_of_evening_rules_s": 0.74,
+  "year_of_evening_rules_s": 1.02,
   "log_lines": 27817
  }
 }

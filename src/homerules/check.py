@@ -1,6 +1,6 @@
 """Finds rules that look harmless one by one and do something wrong together.
 
-The checker does not guess from the text. It lets the home live a year, once with the rules of one second in the order of
+The checker does not guess from the text. It runs the home for a year, once with the rules of one second in the order of
 the file and once backwards, and reads both logs. Only the search for circles starts from the text, every circle is then
 tried out in the virtual home.
 """

@@ -316,7 +316,7 @@ def banner():
             c.y + 62,
             [
                 "Rules of a home in a text file.",
-                "A checker lets them live a year and finds",
+                "A checker runs a whole year and finds",
                 "the ones that contradict each other.",
             ],
             "lead",
