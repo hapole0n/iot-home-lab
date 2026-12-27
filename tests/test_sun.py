@@ -57,3 +57,11 @@ def test_polar_day_and_night_have_no_event():
     assert sun.sunrise(dt.date(2027, 6, 21), 69.6, 18.9) is None
     assert sun.sunset(dt.date(2027, 12, 21), 69.6, 18.9) is None
     assert not math.isnan(length(dt.date(2028, 2, 29)))
+
+
+def test_height_of_the_sun_fits_to_the_events():
+    for d in YEAR[::20]:
+        for rising in (True, False):
+            assert sun.elevation(sun.event(d, *LUBLIN, rising), *LUBLIN) == pytest.approx(sun.HORIZON, abs=0.01)
+    noon = dt.datetime(2027, 6, 21, 10, 31, tzinfo=dt.UTC)
+    assert sun.elevation(noon, *LUBLIN) == pytest.approx(90 - 51.2465 + 23.44, abs=0.05)

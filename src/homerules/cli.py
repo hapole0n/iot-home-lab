@@ -76,9 +76,8 @@ def main(argv: list[str] | None = None) -> int:
         found = check(plan, a.start, a.days)
         print("\n".join(map(str, found)) or "nothing found")
         n = {level: sum(f.level == level for f in found) for level in ("error", "warning", "note")}
-        print(
-            f"\n{len(plan.rules)} rules, {a.days} days: {n['error']} errors, {n['warning']} warnings, {n['note']} notes"
-        )
+        counts = ", ".join(f"{k} {level}{'' if k == 1 else 's'}" for level, k in n.items())
+        print(f"\n{len(plan.rules)} rules, {a.days} days: {counts}")
         return 1 if n["error"] else 0
     if a.cmd == "day":
         print("\n".join(day_lines(plan, a.start)))

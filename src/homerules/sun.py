@@ -52,6 +52,15 @@ def event(day: dt.date, lat: float, lon: float, rising: bool) -> dt.datetime | N
     return dt.datetime.combine(day, dt.time(), dt.UTC) + dt.timedelta(minutes=minutes)
 
 
+def elevation(when: dt.datetime, lat: float, lon: float) -> float:
+    """Height of the centre of the sun above the horizon in degrees, without refraction."""
+    seconds = when.timestamp()
+    decl, eot = _sun(seconds / 86400 + 2440587.5)
+    hour_angle = radians((seconds % 86400 / 60 + eot + 4 * lon) / 4 - 180)
+    phi = radians(lat)
+    return degrees(asin(sin(phi) * sin(decl) + cos(phi) * cos(decl) * cos(hour_angle)))
+
+
 def sunrise(day: dt.date, lat: float, lon: float) -> dt.datetime | None:
     return event(day, lat, lon, True)
 

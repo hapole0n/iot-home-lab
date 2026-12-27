@@ -7,6 +7,7 @@ from homerules import check, load
 from homerules.check import circles
 from homerules.classlog import compare, read_log, replay
 from homerules.cli import main
+from homerules.engine import Home
 from homerules.powercut import table
 from homerules.rules import parse
 
@@ -41,6 +42,9 @@ def test_order_changes_in_june_only():
     f = next(f for f in check(parse(AB + text), DAY) if f.kind == "order")
     assert f.data["from"].month == 6 and f.data["to"].month == 7 and 20 < f.days < 35
     assert not [k for k in kinds(text, 90) if k[1] == "order"]
+    assert [k[1] for k in kinds(text, 365)] == [
+        "order"
+    ]  # the few days when both meet at 22:00 are not a second finding
 
 
 def test_endless_loop_and_a_circle_that_stops():
@@ -48,6 +52,7 @@ def test_endless_loop_and_a_circle_that_stops():
     assert ("error", "loop", {"saver", "never dark"}) in kinds(endless)
     calm = 'rule "one" when a on -> b on\nrule "two" when b on -> a on'
     assert ("note", "loop", {"one", "two"}) in kinds(calm)
+    assert [k[1] for k in kinds(endless) if k[0] != "note"] == ["loop"]
     assert circles(parse(AB + 'rule "one" when a on -> b on\nrule "two" when b off -> a on')) == []
 
 
@@ -75,6 +80,7 @@ def test_never_and_useless():
 def test_the_examples():
     bad = check(load(ROOT / "examples/evening.rules"), DAY)
     assert [f.kind for f in bad if f.level == "error"] == ["conflict", "order", "loop"]
+    assert [f.kind for f in bad if f.level == "warning"] == ["twice", "never"]
     assert not [f for f in check(load(ROOT / "examples/evening-fixed.rules"), DAY) if f.level != "note"]
 
 
@@ -88,6 +94,26 @@ def test_log_of_the_laboratory():
     r = compare(replay(load(ROOT / "examples/class.rules"), log), log)
     assert len(r["both"]) == 9 and r["only_class"] == []
     assert r["only_engine"] == [("15:36:40", "Notification"), ("15:36:49", "Notification")]
+
+
+def test_scenes_of_the_laboratory():
+    """The four buttons, and the two screenshots of 15:39 before and after "Power double off"."""
+    t = dt.datetime(2026, 11, 30, 15, 39)
+    home = Home(load(ROOT / "examples/class.rules"), t).play(t, "L1_On").play(t + dt.timedelta(seconds=5), "L2_ON")
+    assert home.run(t + dt.timedelta(seconds=10)).state == {"powr2": False, "ch1": True, "ch2": True}
+    home.press(t + dt.timedelta(seconds=20), "powr2", "on").run(t + dt.timedelta(seconds=30))
+    assert home.state == {"powr2": True, "ch1": False, "ch2": False}
+
+
+def test_first_evening_after_the_laboratory():
+    """With the rules of the class the relay goes off at sunset and on at sunrise, 15:12 changes nothing."""
+    home = Home(load(ROOT / "examples/class.rules"), dt.datetime(2026, 12, 1), state={"powr2": True})
+    home.run(dt.datetime(2026, 12, 3))
+    assert [(home.local(t).strftime("%d %H:%M"), on) for t, on in home.history["powr2"][1:]] == [
+        ("01 15:25", False),
+        ("02 07:13", True),
+        ("02 15:24", False),
+    ]
 
 
 def test_power_cut_table():

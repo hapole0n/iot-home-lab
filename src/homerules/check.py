@@ -88,19 +88,10 @@ def conflicts(plan: Plan, a: Home, b: Home) -> list[Finding]:
         )
         days = len({a.local(t).date() for t in times})
         first = a.local(times[0])
-        text = f"both switch {relay} at {first:%H:%M}, first on {first:%Y-%m-%d}, on {days} days of the year"
-        text += f"; on {order} of them the last command decides, and nobody knows which one is last" if order else ""
-        out.append(
-            Finding(
-                "error" if order else "warning",
-                "conflict",
-                (one, two),
-                text,
-                days,
-                first,
-                {"relay": relay, "order": order},
-            )
-        )
+        text = f"both switch {relay} at {first:%H:%M}, on {days} days, the first is {first:%Y-%m-%d}"
+        text += f"; on {order} of them the order of the two commands decides whether it stays on" if order else ""
+        data = {"relay": relay, "order": order}
+        out.append(Finding("error" if order else "warning", "conflict", (one, two), text, days, first, data))
     return out
 
 
@@ -261,10 +252,24 @@ def idle(plan: Plan, home: Home) -> list[Finding]:
     return out
 
 
+def _said_already(f: Finding, found: list[Finding]) -> bool:
+    """A conflict inside a circle or at a changing order, and a useless double, are parts of the bigger finding."""
+    for g in found:
+        if f.kind == "conflict" and g.level == "error":
+            if g.kind == "loop" and set(f.rules) <= set(g.rules):
+                return True
+            if g.kind == "order" and set(f.rules) == set(g.rules) and f.data["relay"] in g.data["relays"]:
+                return True
+        if f.kind == "useless" and g.kind == "twice" and set(f.rules) <= set(g.rules):
+            return True
+    return False
+
+
 def check(plan: Plan, start: dt.date, days: int = 365) -> list[Finding]:
     """All findings for `days` days from `start`, the serious ones first."""
     t0 = dt.datetime.combine(start, dt.time())
     end = t0 + dt.timedelta(days=days)
     a, b = Home(plan, t0).run(end), Home(plan, t0, backwards=True).run(end)
     found = conflicts(plan, a, b) + order_changes(plan, start, days) + loops(plan, start) + twice(plan) + idle(plan, a)
+    found = [f for f in found if not _said_already(f, found)]
     return sorted(found, key=lambda f: ("error", "warning", "note").index(f.level))
