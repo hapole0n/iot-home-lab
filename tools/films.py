@@ -99,7 +99,7 @@ def log_rows(s: Screen, b: Box, home: Home, when: dt.datetime, relay: str, n: in
         y = b.y + 4 + i * 17
         s.text(b.x + 5, y, clock, "mono", o.NAVY)
         s.text(b.x + 66, y, who, "ui")
-        s.text(b.r - 58, y, value, "uib" if real else "ui", (GREEN_D if value == "on" else o.RED) if real else o.SHADOW)
+        s.text(b.r - 65, y, value, "uib" if real else "ui", (GREEN_D if value == "on" else o.RED) if real else o.SHADOW)
 
 
 def conflict():
@@ -303,7 +303,7 @@ def photo(name: str, w: int, h: int, cx: float, cy: float, zoom: float) -> Image
 def banner():
     house, plan = House(), load(ROOT / "examples/evening-fixed.rules")
     home = Home(plan, SATURDAY - dt.timedelta(days=2)).run(SATURDAY + dt.timedelta(days=2))
-    pictures = {False: photo("off", 158, 118, 0.305, 0.44, 2.05), True: photo("powr2_on", 158, 118, 0.30, 0.462, 2.05)}
+    pictures = {False: photo("off", 158, 118, 0.305, 0.415, 2.1), True: photo("powr2_on", 158, 118, 0.30, 0.437, 2.1)}
     day = SATURDAY - dt.timedelta(days=1)  # a Friday: somebody comes home at 17:00
     marks = [day + dt.timedelta(hours=16, minutes=20 + 5 * i) for i in range(76)]
     for i, when in enumerate(marks):
