@@ -141,7 +141,7 @@ Liczby z tej strony są w pliku [results.json](results.json), tworzy go `python 
 | Co | Teraz |
 |---|---|
 | W pierwszej wersji przykładu lampa przy drzwiach świeciła cały wieczór. "Dog walk" niczego nie zmieniała i program uznał mój własny przykład za zbędny | "Porch saver" gasi lampę o 21:30, jak zrobiłby to ktoś, kto oszczędza prąd |
-| Jeden błąd dawał trzy uwagi: pętla na schodach była też konfliktem, a podwójna reguła też zbędną | jeden błąd, jedna uwaga, sprawdza to test |
+| Jeden błąd dawał dwie uwagi: pętla na schodach była też konfliktem, a podwójna reguła była też zbędna | jeden błąd, jedna uwaga, sprawdza to test |
 | Dwa zrzuty z timerami wyglądały jak timer dodany dwa razy. Zegar w rogu pokazuje 15:16 i 15:18, to ta sama lista | przykład podwójnej reguły jest w wymyślonym mieszkaniu, na zajęciach jej nie było |
 | Wszystkie klatki filmu były naraz w pamięci, przy najdłuższym 526 MB, i system zatrzymał jeden z programów | każda klatka od razu trafia na dysk |
 | Na zdjęciach nazwa producenta była zamalowana linia po linii i zostawały połówki liter | zamalowany jest cały nadruk na obudowach |
@@ -169,7 +169,7 @@ tools/           liczby, wykresy, filmy i zestaw do rysowania okien
 
 Trzecie laboratorium z przedmiotu Systemy zarządzania budynkiem, studia magisterskie na Politechnice Lubelskiej, 30 listopada 2026. Grupa: Oleh Kropyva, Illia Lipsha, Ihor Paukov i Fedorchuk. Pakiet, sprawdzanie reguł i filmy powstały w grudniu 2026.
 
-Pliki z `coursework/` trafiły do repozytorium w grudniu 2026, każdy commit ma datę swojego pliku. Wszystko inne ma datę dnia, w którym powstało. Na zdjęciach zamalowany jest nadruk na obudowach i reklamy w aplikacji.
+Pliki z `coursework/` trafiły do repozytorium w grudniu 2026, każdy commit ma datę swojego pliku. Wszystko inne ma datę dnia, w którym powstało. Na zdjęciach zamalowany jest nadruk na obudowach, reklamy w aplikacji i dwie ikony na pasku stanu.
 
 Inne laboratoria z tego samego przedmiotu: [cctv-planner](https://github.com/hapole0n/cctv-planner), [radio-433-lab](https://github.com/hapole0n/radio-433-lab), [zigbee-button-lab](https://github.com/hapole0n/zigbee-button-lab).
 

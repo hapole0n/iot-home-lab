@@ -30,6 +30,12 @@ def test_conflict_hidden_in_a_scene_names_the_rule():
     assert ("error", "conflict", {"in", "bed"}) in found
 
 
+def test_conflict_hidden_in_a_scene_of_a_scene():
+    text = 'scene "all" -> a off, b off\nscene "night" -> run "all"\n'
+    found = kinds(text + 'rule "in" at 22:00 -> a on\nrule "bed" at 22:00 -> run "night"')
+    assert ("error", "conflict", {"in", "bed"}) in found
+
+
 def test_no_conflict_on_different_days_relays_or_with_the_same_value():
     assert kinds('rule "in" at 22:00 mon-fri -> a on\nrule "out" at 22:00 sat,sun -> a off') == []
     assert not [

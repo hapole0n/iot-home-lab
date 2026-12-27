@@ -141,7 +141,7 @@ The numbers of this page are in [results.json](results.json), made by `python to
 | What | Now |
 |---|---|
 | In the first version of the example the porch lamp was on all evening. "Dog walk" changed nothing, and the checker reported my own example as useless | "Porch saver" switches the lamp off at 21:30, as somebody who saves energy would do |
-| One mistake gave three findings: the circle on the stairs was also a conflict, the double rule also useless | one mistake, one finding, with a test |
+| One mistake gave two findings: the circle on the stairs was also a conflict, the double rule was also useless | one mistake, one finding, with a test |
 | Two screenshots of the timers looked like a timer that was added twice. The clock in the corner says 15:16 and 15:18, it is the same list | the example of a double rule is in the invented flat, the laboratory has none |
 | All frames of a film were in memory at once, 526 MB for the longest one, and the system stopped a program | every frame goes to the disk at once |
 | On the photos the name of the maker was painted over line by line, and halves of letters stayed | the whole print of the housings is painted over |
@@ -169,7 +169,7 @@ tools/           numbers, charts, films, and the drawing kit for the windows
 
 Third laboratory of the course Building management systems, master's degree at Lublin University of Technology, 30 November 2026. The group: Oleh Kropyva, Illia Lipsha, Ihor Paukov and Fedorchuk. The package, the checker and the films are from December 2026.
 
-The files in `coursework/` were put into git in December 2026, each commit carries the date of its file. Everything else carries the day on which it was written. On the photos the print of the housings and the advertisements of the application are painted over.
+The files in `coursework/` were put into git in December 2026, each commit carries the date of its file. Everything else carries the day on which it was written. On the photos the print of the housings, the advertisements of the application and two icons in the status bar are painted over.
 
 Other laboratories of the same course: [cctv-planner](https://github.com/hapole0n/cctv-planner), [radio-433-lab](https://github.com/hapole0n/radio-433-lab), [zigbee-button-lab](https://github.com/hapole0n/zigbee-button-lab).
 
