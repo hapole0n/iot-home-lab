@@ -73,9 +73,9 @@ At the assumed price the porch lamp costs 11.83 PLN a year in the order of the f
 
 Somebody who tries the rules in December sees nothing of this. That is why the checker compares the order of every such pair on every day of the year.
 
-Sunrise and sunset come from an own short program with the equations of the NOAA solar calculator. I compared all 730 events of 2027 with PyEphem, which uses another theory: the largest difference is 4.1 seconds.
+Sunrise and sunset are calculated in [sun.py](src/homerules/sun.py) with the equations of the NOAA solar calculator. All 730 events of 2027 were compared with PyEphem, which uses another theory: the largest difference is 4.1 seconds.
 
-![Difference between the own formula and PyEphem in seconds, between minus 4.1 and plus 3.4](docs/assets/sun.png)
+![Difference between the NOAA formula and PyEphem in seconds, between minus 4.1 and plus 3.4](docs/assets/sun.png)
 
 Two nights a year have their own tests. On 28 March 2027 the time from 2:00 to 3:00 does not exist, a rule for 2:30 runs at 3:30. On 31 October 2:30 comes twice, the rule runs once.
 
@@ -83,7 +83,7 @@ Two nights a year have their own tests. On 28 March 2027 the time from 2:00 to 3
 
 ![Three maps of hours and months. With the memory "on" the garden light is wrong after most cuts. With "last" it is wrong only when the cut hides the command of 22:00, but then for almost a day](docs/assets/power_cut.png)
 
-A relay can come back switched off, switched on or in its last state. For 288 cuts of ten minutes I counted how long the garden light of the repaired file is in the wrong state during the next day. "Off" gives 0.29 hours on average, "on" 9.38 and "last" 0.88. "Last" sounds best, but if the cut hides the command of 22:00, the lamp is on until the next evening, 23.2 hours in June. The report has no test of a power cut, so I do not know what the two relays do.
+A relay can come back switched off, switched on or in its last state. The virtual home had 288 cuts of ten minutes, and for each of them the program counts how long the garden light of the repaired file is in the wrong state during the next day. "Off" gives 0.29 hours on average, "on" 9.38 and "last" 0.88. "Last" sounds best, but if the cut hides the command of 22:00, the lamp is on until the next evening, 23.2 hours in June. The report has no test of a power cut, so I do not know what the two relays do.
 
 ## How it works
 
@@ -132,7 +132,7 @@ homerules cut examples/evening-fixed.rules garden
 homerules sun 2027-06-21
 ```
 
-`homerules check` ends with code 1 when there is an error, so it can stand in a script. The tests need `pip install -e ".[dev]"`, then `pytest`.
+`homerules check` ends with code 1 when there is an error, so it can be used in a script. The tests need `pip install -e ".[dev]"`, then `pytest`.
 
 The numbers of this page are in [results.json](results.json), made by `python tools/results.py`. With `pip install -e ".[pictures,dev]"` the pictures can be drawn again: `python tools/charts.py`, `python tools/films.py draw`, `python tools/films.py webp` (needs `img2webp` from libwebp). The films in full size are in the [release](https://github.com/hapole0n/iot-home-lab/releases/tag/v1.0.0).
 
@@ -140,7 +140,7 @@ The numbers of this page are in [results.json](results.json), made by `python to
 
 | What | Now |
 |---|---|
-| In the first version of the example the porch lamp was on all evening. "Dog walk" changed nothing, and the checker reported my own example as useless | "Porch saver" switches the lamp off at 21:30, as somebody who saves energy would do |
+| In the first version of the example the porch lamp was on all evening. "Dog walk" changed nothing, and the checker reported the example of this page as useless | "Porch saver" switches the lamp off at 21:30, as somebody who saves energy would do |
 | One mistake gave two findings: the circle on the stairs was also a conflict, the double rule was also useless | one mistake, one finding, with a test |
 | Two screenshots of the timers looked like a timer that was added twice. The clock in the corner says 15:16 and 15:18, it is the same list | the example of a double rule is in the invented flat, the laboratory has none |
 | All frames of a film were in memory at once, 526 MB for the longest one, and the system stopped a program | every frame goes to the disk at once |

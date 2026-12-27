@@ -184,7 +184,7 @@ def power_cut() -> None:
 
 
 def sun_check() -> None:
-    """Own formula minus PyEphem for every day of 2027."""
+    """NOAA formula of the package minus PyEphem for every day of 2027."""
     import ephem
 
     days = [dt.date(2027, 1, 1) + dt.timedelta(days=i) for i in range(365)]
@@ -203,7 +203,7 @@ def sun_check() -> None:
             diff.append((sun.event(d, LAT, LON, rising) - e).total_seconds())
         ax.plot(days, diff, color=colour, label=label)
     ax.axhline(0, color="black", lw=0.8)
-    ax.set(ylabel="seconds", title="own formula minus PyEphem, Lublin 2027", ylim=(-6, 6))
+    ax.set(ylabel="seconds", title="NOAA formula minus PyEphem, Lublin 2027", ylim=(-6, 6))
     ax.legend(ncols=2, loc="upper right")
     okno(fig, OUT / "sun.png", "sun.png", "sun", ["730 sunrises and sunsets"])
 

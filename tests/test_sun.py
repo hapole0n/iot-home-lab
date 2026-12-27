@@ -1,4 +1,4 @@
-"""Own formula against PyEphem (VSOP87 theory, other authors, other method) and against facts of astronomy."""
+"""The formula of the package against PyEphem (other authors, other theory) and against facts of astronomy."""
 
 import datetime as dt
 import math

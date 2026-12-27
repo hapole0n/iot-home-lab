@@ -42,7 +42,7 @@ W sprawozdaniu napisaliśmy, że nie mamy wyniku sceny "Sunset OFF". Teraz mogę
 Program ma do naszych reguł trzy uwagi:
 
 - "Schedule 15:12" codziennie włącza POWR2, ale kilka godzin wcześniej robi to już "Sunrise ON". Przez rok harmonogram uruchamia się 365 razy i niczego nie zmienia.
-- Timer "wyłącz za 15 h 17 min" ma na zrzucie szary przełącznik. Odczytuję to jako wyłączony, a wtedy nigdy nie zadziała.
+- Timer "wyłącz za 15 h 17 min" ma na zrzucie szary przełącznik. Odczytuję to jako stan wyłączony, a wtedy timer nigdy nie zadziała.
 - "Power double off" wyłącza dwa kanały, których żadna inna reguła nie włącza. Działa dopiero wtedy, gdy ktoś naciśnie przycisk, tak jak my na zajęciach.
 
 Ze scenami "Sunrise ON" i "Sunset OFF" lampa świeciłaby 4479 godzin w roku, wszystkie za dnia. Odwrotnie byłyby to 4273 godziny, wszystkie po ciemku. Nasze sprawozdanie już mówi, że oświetlenie zewnętrzne ustawia się właśnie w ten drugi sposób.
@@ -53,7 +53,7 @@ Polecenie `homerules check examples/evening.rules` przelicza rok dla 13 reguł:
 
 | Uwaga | Reguły | Co się dzieje |
 |---|---|---|
-| błąd, conflict | Bedtime + Dog walk | obie przełączają lampę przy drzwiach o 22:00, przez 365 dni kolejność decyduje, czy lampa zostanie włączona |
+| błąd, conflict | Bedtime + Dog walk | obie przełączają lampę przy drzwiach o 22:00, przez 365 dni kolejność decyduje, czy lampa będzie dalej świecić |
 | błąd, order | Bedtime + Garden light | od 12 czerwca do 8 lipca lampa zapala się po porze snu zamiast przed nią |
 | błąd, loop | Stairs saver + Never dark | jedna reguła gasi światło na schodach po 3 minutach, druga zapala je po 10 sekundach, i tak bez końca |
 | ostrzeżenie, twice | Warm morning + Warm bathroom | ta sama reguła pod dwiema nazwami |
@@ -67,15 +67,15 @@ Przy założonej cenie lampa przy drzwiach kosztuje rocznie 11,83 zł w kolejno�
 
 ## Dlaczego w czerwcu lampa w ogrodzie nie gaśnie
 
-![Rok 2027 na jednym obrazie, każda kolumna to doba od południa do południa. Żółte pole to lampa w ogrodzie. Ku latu robi się coraz krótsze, a od 12 czerwca do 8 lipca wypełnia całą dobę](docs/assets/year.webp)
+![Rok 2027 na jednym obrazie, każda kolumna to doba od południa do południa. Żółte pole to lampa w ogrodzie. Do lata jest coraz krótsze, a od 12 czerwca do 8 lipca wypełnia całą dobę](docs/assets/year.webp)
 
 "Garden light" zapala lampę godzinę i kwadrans po zachodzie słońca, "Bedtime" gasi ją o 22:00. Przez 338 dni w roku to się zgadza. W czerwcu słońce zachodzi w Lublinie tak późno, że zachód plus 1:15 wypada po 22:00. W te dni najpierw przychodzi "wyłącz", najwyżej pięć minut później "włącz", a następne "wyłącz" dopiero o 22:00 następnego dnia. Przez te 27 dni lampa świeci 647 godzin, przez pozostałe 338 dni razem 923.
 
 Kto sprawdza reguły w grudniu, niczego takiego nie zobaczy. Dlatego program porównuje kolejność każdej takiej pary dla każdego dnia roku.
 
-Wschód i zachód słońca liczy krótki własny kod według równań kalkulatora NOAA. Porównałem wszystkie 730 wschodów i zachodów z 2027 roku z biblioteką PyEphem, która korzysta z innej teorii: największa różnica to 4,1 sekundy.
+Wschód i zachód słońca liczy plik [sun.py](src/homerules/sun.py) według równań kalkulatora NOAA. Wszystkie 730 wschodów i zachodów z 2027 roku zostało porównanych z biblioteką PyEphem, która korzysta z innej teorii: największa różnica to 4,1 sekundy.
 
-![Różnica między własnym wzorem a PyEphem w sekundach, od minus 4,1 do plus 3,4](docs/assets/sun.png)
+![Różnica między wzorem NOAA a PyEphem w sekundach, od minus 4,1 do plus 3,4](docs/assets/sun.png)
 
 Dwie noce w roku mają osobne testy. 28 marca 2027 nie ma czasu od 2:00 do 3:00, więc reguła z godziną 2:30 uruchamia się o 3:30. 31 października godzina 2:30 zdarza się dwa razy, a reguła uruchamia się raz.
 
@@ -83,7 +83,7 @@ Dwie noce w roku mają osobne testy. 28 marca 2027 nie ma czasu od 2:00 do 3:00,
 
 ![Trzy mapy godzin i miesięcy. Z pamięcią "on" lampa w ogrodzie jest w złym stanie po większości przerw. Z pamięcią "last" tylko wtedy, gdy przerwa zakryje polecenie z 22:00, ale za to prawie przez dobę](docs/assets/power_cut.png)
 
-Po powrocie zasilania przekaźnik może być wyłączony, włączony albo w ostatnim stanie. Dla 288 przerw po dziesięć minut policzyłem, jak długo w ciągu następnej doby lampa w ogrodzie z poprawionego pliku jest w złym stanie. "Off" daje średnio 0,29 godziny, "on" 9,38, a "last" 0,88. "Last" wydaje się najlepsze, ale gdy przerwa zakryje polecenie z 22:00, lampa świeci do następnego wieczora, w czerwcu przez 23,2 godziny. W sprawozdaniu nie ma próby z zanikiem zasilania, więc nie wiem, jak zachowują się oba przekaźniki.
+Po powrocie zasilania przekaźnik może być wyłączony, włączony albo w ostatnim stanie. Wirtualny dom przeszedł 288 przerw po dziesięć minut, a program dla każdej liczy, jak długo w ciągu następnej doby lampa w ogrodzie z poprawionego pliku jest w złym stanie. "Off" daje średnio 0,29 godziny, "on" 9,38, a "last" 0,88. "Last" wydaje się najlepsze, ale gdy przerwa zakryje polecenie z 22:00, lampa świeci do następnego wieczora, w czerwcu przez 23,2 godziny. W sprawozdaniu nie ma próby z zanikiem zasilania, więc nie wiem, jak zachowują się oba przekaźniki.
 
 ## Jak to działa
 
@@ -140,7 +140,7 @@ Liczby z tej strony są w pliku [results.json](results.json), tworzy go `python 
 
 | Co | Teraz |
 |---|---|
-| W pierwszej wersji przykładu lampa przy drzwiach świeciła cały wieczór. "Dog walk" niczego nie zmieniała i program uznał mój własny przykład za zbędny | "Porch saver" gasi lampę o 21:30, jak zrobiłby to ktoś, kto oszczędza prąd |
+| W pierwszej wersji przykładu lampa przy drzwiach świeciła cały wieczór. "Dog walk" niczego nie zmieniała i program uznał przykład z tej strony za zbędny | "Porch saver" gasi lampę o 21:30, jak zrobiłby to ktoś, kto oszczędza prąd |
 | Jeden błąd dawał dwie uwagi: pętla na schodach była też konfliktem, a podwójna reguła była też zbędna | jeden błąd, jedna uwaga, sprawdza to test |
 | Dwa zrzuty z timerami wyglądały jak timer dodany dwa razy. Zegar w rogu pokazuje 15:16 i 15:18, to ta sama lista | przykład podwójnej reguły jest w wymyślonym mieszkaniu, na zajęciach jej nie było |
 | Wszystkie klatki filmu były naraz w pamięci, przy najdłuższym 526 MB, i system zatrzymał jeden z programów | każda klatka od razu trafia na dysk |
