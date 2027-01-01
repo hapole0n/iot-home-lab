@@ -2,7 +2,7 @@ English | [Polski](README.pl.md)
 
 # iot-home-lab
 
-![A small house from sunset to half past ten. The porch lamp and the garden lamp go on by rules, the scene log fills line by line, beside it a photo of the two real relays](docs/assets/banner.webp)
+![A small house from sunset to half past ten. The porch lamp and the garden lamp go on by rules, the scene log fills line by line, beside it two photos of the real relays, off and on](docs/assets/banner.webp)
 
 ![Four rules for one porch lamp. At 22:00:00 the lamp goes on and a person with a capybara steps out, at 22:00:01 it is dark and only their eyes are left. The checker names the two rules. In the other order the lamp stays on for 23 and a half hours](docs/assets/conflict.webp)
 

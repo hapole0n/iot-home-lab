@@ -2,7 +2,7 @@
 
 # iot-home-lab
 
-![Mały dom od zachodu słońca do wpół do jedenastej. Lampa przy drzwiach i lampa w ogrodzie zapalają się według reguł, dziennik scen zapełnia się linia po linii, obok zdjęcie dwóch prawdziwych przekaźników](docs/assets/banner.webp)
+![Mały dom od zachodu słońca do wpół do jedenastej. Lampa przy drzwiach i lampa w ogrodzie zapalają się według reguł, dziennik scen zapełnia się linia po linii, obok dwa zdjęcia prawdziwych przekaźników, wyłączony i włączony](docs/assets/banner.webp)
 
 ![Cztery reguły jednej lampy przy drzwiach. O 22:00:00 lampa się zapala i wychodzi człowiek z kapibarą, o 22:00:01 jest ciemno i widać tylko ich oczy. Program podaje nazwy obu reguł. Przy odwrotnej kolejności lampa świeci przez 23 i pół godziny](docs/assets/conflict.webp)
 

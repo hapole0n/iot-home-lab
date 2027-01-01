@@ -322,7 +322,7 @@ def banner():
             "lead",
             step=20,
         )
-        c = s.window(8, 170, 316, 102, "scene log", "notepad")
+        c = s.window(8, 170, 316, 102, "scene log, simulated", "notepad")
         s.rect(c, o.WHITE)
         t = home.seconds(when)
         rows = [
@@ -347,7 +347,7 @@ def banner():
         im = house.draw(when.replace(tzinfo=ZONE), state, i)
         s.photo(Box(c.x + 1, c.y + 1, 318, 216), im.crop((166, 22, 484, 238)))
         lcd(s, c.x + 7, c.y + 7, f"{when:%H:%M}")
-        c = s.window(664, 8, 168, 166, "relays.jpg", "camera_photo", status=["photo, 30.11.2026"])
+        c = s.window(664, 8, 168, 166, "relays.jpg", "camera_photo", status=["2 photos, 30.11.2026"])
         s.foto(Box(c.x + 1, c.y + 1, 158, 118), pictures[state["porch"]])
         c = s.window(664, 180, 168, 92, "power", "power")
         watts = sum(plan.relays[r].load[0][0] for r, on in state.items() if on)
