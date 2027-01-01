@@ -1,7 +1,7 @@
 """Prepares the photos of the laboratory: python tools/photos.py FOLDER_WITH_THE_PHOTOS
 
-The print on both housings (name and mark of the maker, numbers), the advertisements on the telephone and two icons in its
-status bar are painted over.
+The print on both housings (name and mark of the maker, numbers), the name of the maker on the screen of the telephone, the
+advertisements on the telephone and two icons in its status bar are painted over.
 Nothing else is changed, the lamps on the relays have their own colours. The photos themselves are not in the repository.
 """
 

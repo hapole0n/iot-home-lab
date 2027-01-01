@@ -2,6 +2,8 @@
 # Which scene drives which channel is not on a screenshot, L1 = channel 1 and L2 = channel 2 is an assumption.
 # `since` is the clock of the first screenshot with the rule. "Power double off" is in the log at 15:36:40 and not yet
 # at 15:35:48, when POWR2 was switched on too, so it was added between these two moments.
+# The second timer of the screenshot (channel 1 on, 11-30 14:11) is left out: its time lies before the first screenshot of
+# the afternoon, see data/README.md.
 place  Lublin 51.2465 22.5684 Europe/Warsaw
 relay  powr2   load 0 W   after-cut last  gap 1 s
 relay  ch1     load 0 W   after-cut last  gap 1 s

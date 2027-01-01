@@ -16,9 +16,9 @@ Jedna reguła zapala lampę przy drzwiach o 22:00, na spacer z psem. Druga o 22:
 
 ## Prawdziwe przekaźniki
 
-![Pięć zdjęć dwóch białych przekaźników i telefonu, obróconych tak, że przekaźniki stoją w miejscu. Dioda DUALR2 zmienia kolor z niebieskiego na czerwony, zielony i żółtozielony, na POWR2 po włączeniu zapala się czerwona](docs/assets/relays.webp)
+![Pięć zdjęć dwóch białych przekaźników i telefonu, obróconych tak, że przekaźniki stoją w miejscu. Obok niebieskiej diody DUALR2 zapala się druga, czerwona, zielona albo żółtozielona, a na POWR2 po włączeniu czerwona](docs/assets/relays.webp)
 
-W listopadzie 2026 nasza grupa uruchomiła w laboratorium systemów zarządzania budynkiem dwa przekaźniki Wi-Fi: Sonoff POWR2, który mierzy moc, i dwukanałowy DUALR2. Sterowaliśmy nimi z telefonu w aplikacji eWeLink: harmonogramem, timerami, pętlą czasową, scenami o zachodzie i wschodzie słońca, powiadomieniem i głosem. Ze zdjęć można odczytać, co znaczą diody na obudowach. Czerwona to kanał 1, zielona kanał 2, żółtozielona oba kanały.
+W listopadzie 2026 nasza grupa uruchomiła w laboratorium systemów zarządzania budynkiem dwa przekaźniki Wi-Fi: Sonoff POWR2, który mierzy moc, i dwukanałowy DUALR2. Sterowaliśmy nimi z telefonu w aplikacji eWeLink: harmonogramem, timerami, pętlą czasową, scenami o zachodzie i wschodzie słońca, powiadomieniem i głosem. Ze zdjęć można odczytać, co znaczą diody na obudowach. Na DUALR2 druga dioda jest czerwona przy kanale 1, zielona przy kanale 2, żółtozielona przy obu. Na POWR2 czerwona znaczy włączony.
 
 | | Co |
 |---|---|
@@ -35,7 +35,7 @@ To pokazywał nasz telefon, ustawiony na język ukraiński. Najważniejsze rzecz
 
 ![U góry zrzuty ekranu i zdjęcia na osi czasu od 15:05 do 15:40, z harmonogramem o 15:12 i zachodem słońca o 15:26. Na dole dziennik scen obok dziennika wirtualnego domu, w prawdziwym brakuje dwóch powiadomień](docs/assets/class_log.png)
 
-Reguły ze zrzutów ekranu są w pliku [examples/class.rules](examples/class.rules). W dzienniku widać osiem chwil, w których włączono POWR2, i w tych samych chwilach program naciska przycisk wirtualnego POWR2. Z reguł wynika wtedy wszystkie dziewięć wpisów dziennika. Wirtualny dom uruchamia też dwie sceny, których w dzienniku nie ma: "Notification" o 15:36:40 i 15:36:49. W tych samych sekundach zadziałała "Power double off", a obie sceny mają ten sam warunek, czyli włączenie POWR2. Ze zrzutów nie wynika, dlaczego powiadomienia brakuje.
+Reguły ze zrzutów ekranu są w pliku [examples/class.rules](examples/class.rules). W dzienniku widać osiem chwil, w których włączono POWR2, i w tych samych chwilach program naciska przycisk wirtualnego POWR2. Z reguł wynika wtedy wszystkie dziewięć wpisów dziennika. Chwili dodania "Power double off" nie ma na zrzutach. Godzina 15:36 pochodzi z tego samego dziennika. Wirtualny dom uruchamia też dwie sceny, których w dzienniku nie ma: "Notification" o 15:36:40 i 15:36:49. W tych samych sekundach zadziałała "Power double off", a obie sceny mają ten sam warunek, czyli włączenie POWR2. Ze zrzutów nie wynika, dlaczego powiadomienia brakuje.
 
 W sprawozdaniu napisaliśmy, że nie mamy wyniku sceny "Sunset OFF". Teraz mogę podać, kiedy powinna była zadziałać. Słońce zaszło o 15:26:03. O 15:24 w aplikacji nie było jeszcze żadnej sceny automatycznej, o 15:30 "Sunset OFF" już była, a widoczna część dziennika zaczyna się o 15:31.
 
@@ -81,7 +81,7 @@ Dwie noce w roku mają osobne testy. 28 marca 2027 nie ma czasu od 2:00 do 3:00,
 
 ## Po zaniku zasilania
 
-![Trzy mapy godzin i miesięcy. Z pamięcią "on" lampa w ogrodzie jest w złym stanie po większości przerw. Z pamięcią "last" tylko wtedy, gdy przerwa zakryje polecenie z 22:00, ale za to prawie przez dobę](docs/assets/power_cut.png)
+![Trzy mapy godzin i miesięcy. Z pamięcią "on" lampa w ogrodzie jest w złym stanie po większości przerw. Z pamięcią "last" tylko wtedy, gdy przerwa zakryje polecenie: po zakrytym "wyłącz" z 22:00 lampa świeci jeszcze 18 do 23 godzin, po zakrytym "włącz" jest ciemna przez 2 do 4 godzin](docs/assets/power_cut.png)
 
 Po powrocie zasilania przekaźnik może być wyłączony, włączony albo w ostatnim stanie. Wirtualny dom przeszedł 288 przerw po dziesięć minut, a program dla każdej liczy, jak długo w ciągu następnej doby lampa w ogrodzie z poprawionego pliku jest w złym stanie. "Off" daje średnio 0,29 godziny, "on" 9,38, a "last" 0,88. "Last" wydaje się najlepsze, ale gdy przerwa zakryje polecenie z 22:00, lampa świeci do następnego wieczora, w czerwcu przez 23,2 godziny. W sprawozdaniu nie ma próby z zanikiem zasilania, więc nie wiem, jak zachowują się oba przekaźniki.
 
@@ -134,7 +134,7 @@ homerules sun 2027-06-21
 
 Gdy `homerules check` znajdzie błąd, kończy się kodem 1, więc można go użyć w skrypcie. Do testów potrzebne jest `pip install -e ".[dev]"`, potem `pytest`.
 
-Liczby z tej strony są w pliku [results.json](results.json), tworzy go `python tools/results.py`. Po `pip install -e ".[pictures,dev]"` można od nowa narysować obrazy: `python tools/charts.py`, `python tools/films.py draw`, `python tools/films.py webp` (potrzebny jest `img2webp` z pakietu libwebp). Filmy w pełnym rozmiarze są w [wydaniu](https://github.com/hapole0n/iot-home-lab/releases/tag/v1.0.0).
+Liczby z tej strony są w pliku [results.json](results.json), tworzy go `python tools/results.py` (też wymaga `".[dev]"`, bo używa PyEphem). Po `pip install -e ".[pictures,dev]"` można od nowa narysować obrazy: `python tools/charts.py`, `python tools/films.py draw`, `python tools/films.py webp` (potrzebny jest `img2webp` z pakietu libwebp). Filmy w pełnym rozmiarze są w [wydaniu](https://github.com/hapole0n/iot-home-lab/releases/tag/v1.0.0).
 
 ## Co poszło nie tak i co zmieniłem
 
@@ -169,7 +169,7 @@ tools/           liczby, wykresy, filmy i zestaw do rysowania okien
 
 Trzecie laboratorium z przedmiotu Systemy zarządzania budynkiem, studia magisterskie na Politechnice Lubelskiej, 30 listopada 2026. Grupa: Oleh Kropyva, Illia Lipsha, Ihor Paukov i Fedorchuk. Pakiet, sprawdzanie reguł i filmy powstały w grudniu 2026.
 
-Pliki z `coursework/` trafiły do repozytorium w grudniu 2026, każdy commit ma datę swojego pliku. Wszystko inne ma datę dnia, w którym powstało. Na zdjęciach zamalowany jest nadruk na obudowach, reklamy w aplikacji i dwie ikony na pasku stanu.
+Pliki z `coursework/` trafiły do repozytorium w grudniu 2026, każdy commit ma datę swojego pliku. Wszystko inne ma datę dnia, w którym powstało. Na zdjęciach zamalowany jest nadruk na obudowach, nazwa producenta na ekranie telefonu, reklamy w aplikacji i dwie ikony na pasku stanu.
 
 Inne laboratoria z tego samego przedmiotu: [cctv-planner](https://github.com/hapole0n/cctv-planner), [radio-433-lab](https://github.com/hapole0n/radio-433-lab), [zigbee-button-lab](https://github.com/hapole0n/zigbee-button-lab).
 

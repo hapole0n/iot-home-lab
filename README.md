@@ -16,9 +16,9 @@ One rule switches the porch lamp on at 22:00, for the walk with the dog. Another
 
 ## The real relays
 
-![Five photos of two white relays and a telephone, turned so that the relays stand still. The lamp of DUALR2 changes from blue to red, green and yellow-green, POWR2 gets a red lamp when it is on](docs/assets/relays.webp)
+![Five photos of two white relays and a telephone, turned so that the relays stand still. Beside the blue lamp of DUALR2 a second one goes on, red, green or yellow-green, on POWR2 a red one when it is on](docs/assets/relays.webp)
 
-In November 2026 our group set up two Wi-Fi relays in the laboratory of building management systems: a Sonoff POWR2, which measures power, and a DUALR2 with two channels. The application eWeLink on a telephone controlled them with a schedule, timers, a loop, scenes for sunset and sunrise, a notification and by voice. The photos show how to read the lamps on the housings. Red means channel 1, green channel 2, yellow-green both.
+In November 2026 our group set up two Wi-Fi relays in the laboratory of building management systems: a Sonoff POWR2, which measures power, and a DUALR2 with two channels. The application eWeLink on a telephone controlled them with a schedule, timers, a loop, scenes for sunset and sunrise, a notification and by voice. The photos show how to read the lamps on the housings. On DUALR2 the second lamp is red for channel 1, green for channel 2, yellow-green for both. On POWR2 red means on.
 
 | | What |
 |---|---|
@@ -35,7 +35,7 @@ This is what our telephone showed, its language is Ukrainian. The status lines u
 
 ![Above: screenshots and photos on a time axis from 15:05 to 15:40 with the schedule at 15:12 and the sunset at 15:26. Below: the scene log beside the log of the virtual home, two notifications are missing in the real log](docs/assets/class_log.png)
 
-The rules from the screenshots are in [examples/class.rules](examples/class.rules). The log gives eight moments when POWR2 was switched on, and in the same moments the button of the virtual POWR2 is pressed. All nine lines of the log follow from the rules. The virtual home also runs two scenes that the log does not have: "Notification" at 15:36:40 and 15:36:49. "Power double off" ran in these seconds, and both scenes wait for the same thing, that POWR2 is switched on. The screenshots do not say why the notification is missing.
+The rules from the screenshots are in [examples/class.rules](examples/class.rules). The log gives eight moments when POWR2 was switched on, and in the same moments the button of the virtual POWR2 is pressed. All nine lines of the log follow from the rules. When "Power double off" was added is not on a screenshot. I took 15:36 from the same log. The virtual home also runs two scenes that the log does not have: "Notification" at 15:36:40 and 15:36:49. "Power double off" ran in these seconds, and both scenes wait for the same thing, that POWR2 is switched on. The screenshots do not say why the notification is missing.
 
 The report says that we have no result of the scene "Sunset OFF". Now I can say when it was due. The sun set at 15:26:03. At 15:24 there was no automatic scene in the application yet, at 15:30 "Sunset OFF" was there, and the visible part of the log begins at 15:31.
 
@@ -81,7 +81,7 @@ Two nights a year have their own tests. On 28 March 2027 the time from 2:00 to 3
 
 ## After a power cut
 
-![Three maps of hours and months. With the memory "on" the garden light is wrong after most cuts. With "last" it is wrong only when the cut hides the command of 22:00, but then for almost a day](docs/assets/power_cut.png)
+![Three maps of hours and months. With the memory "on" the garden light is wrong after most cuts. With "last" it is wrong only when the cut hides a command: after a hidden "off" of 22:00 it stays on for 18 to 23 hours, after a hidden "on" it is dark for 2 to 4 hours](docs/assets/power_cut.png)
 
 A relay can come back switched off, switched on or in its last state. The virtual home had 288 cuts of ten minutes, and for each of them the program counts how long the garden light of the repaired file is in the wrong state during the next day. "Off" gives 0.29 hours on average, "on" 9.38 and "last" 0.88. "Last" sounds best, but if the cut hides the command of 22:00, the lamp is on until the next evening, 23.2 hours in June. The report has no test of a power cut, so I do not know what the two relays do.
 
@@ -134,7 +134,7 @@ homerules sun 2027-06-21
 
 `homerules check` ends with code 1 when there is an error, so it can be used in a script. The tests need `pip install -e ".[dev]"`, then `pytest`.
 
-The numbers of this page are in [results.json](results.json), made by `python tools/results.py`. With `pip install -e ".[pictures,dev]"` the pictures can be drawn again: `python tools/charts.py`, `python tools/films.py draw`, `python tools/films.py webp` (needs `img2webp` from libwebp). The films in full size are in the [release](https://github.com/hapole0n/iot-home-lab/releases/tag/v1.0.0).
+The numbers of this page are in [results.json](results.json), made by `python tools/results.py` (needs `".[dev]"` too, because of PyEphem). With `pip install -e ".[pictures,dev]"` the pictures can be drawn again: `python tools/charts.py`, `python tools/films.py draw`, `python tools/films.py webp` (needs `img2webp` from libwebp). The films in full size are in the [release](https://github.com/hapole0n/iot-home-lab/releases/tag/v1.0.0).
 
 ## What went wrong and what I changed
 
@@ -169,7 +169,7 @@ tools/           numbers, charts, films, and the drawing kit for the windows
 
 Third laboratory of the course Building management systems, master's degree at Lublin University of Technology, 30 November 2026. The group: Oleh Kropyva, Illia Lipsha, Ihor Paukov and Fedorchuk. The package, the checker and the films are from December 2026.
 
-The files in `coursework/` were put into git in December 2026, each commit carries the date of its file. Everything else carries the day on which it was written. On the photos the print of the housings, the advertisements of the application and two icons in the status bar are painted over.
+The files in `coursework/` were put into git in December 2026, each commit carries the date of its file. Everything else carries the day on which it was written. On the photos the print of the housings, the name of the maker on the screen of the telephone, the advertisements of the application and two icons in the status bar are painted over.
 
 Other laboratories of the same course: [cctv-planner](https://github.com/hapole0n/cctv-planner), [radio-433-lab](https://github.com/hapole0n/radio-433-lab), [zigbee-button-lab](https://github.com/hapole0n/zigbee-button-lab).
 
