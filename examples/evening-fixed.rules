@@ -1,0 +1,19 @@
+# The same flat after the checker: only "Dog walk is over" switches the porch off, at 22:30, the garden light goes on
+# before 22:00 on every day, no circle on the stairs, no rule twice.
+place  Lublin 51.2465 22.5684 Europe/Warsaw
+relay  porch   load 9 W     after-cut last  gap 1 s
+relay  garden  load 9 W     after-cut last  gap 1 s
+relay  stairs  load 6 W     after-cut off   gap 1 s
+relay  heater  load 1000 W  after-cut last  gap 2 s
+relay  washer  load 2000 W 20m, 150 W 70m, 2 W
+
+scene  "Good night"                                  -> garden off, heater off
+
+rule   "Porch at dusk"  at sunset                    -> porch on
+rule   "Dog walk is over" at 22:30 daily             -> porch off
+rule   "Bedtime"        at 22:00 daily               -> run "Good night"
+rule   "Garden light"   at sunset+0:30               -> garden on
+rule   "Warm morning"   at 05:30 mon-fri             -> heater on, heater off after 45m
+rule   "Coming home"    at 17:00 mon-fri             -> stairs on
+rule   "Stairs saver"   when stairs on for 3m        -> stairs off
+rule   "Washer ready"   when washer below 5 W for 3m -> notify "The washer is ready"

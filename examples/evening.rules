@@ -1,0 +1,23 @@
+# An invented flat in Lublin. Every rule looks fine on its own, together they go wrong in five places.
+# The loads are assumed: LED lamps of 9 W and 6 W, a heater of 1000 W, a washing machine in three steps.
+place  Lublin 51.2465 22.5684 Europe/Warsaw
+relay  porch   load 9 W     after-cut last  gap 1 s
+relay  garden  load 9 W     after-cut last  gap 1 s
+relay  stairs  load 6 W     after-cut off   gap 1 s
+relay  heater  load 1000 W  after-cut last  gap 2 s
+relay  washer  load 2000 W 20m, 150 W 70m, 2 W
+
+scene  "Good night"                                  -> porch off, garden off, heater off
+
+rule   "Porch at dusk"  at sunset                    -> porch on
+rule   "Porch saver"    at 21:30 daily               -> porch off
+rule   "Dog walk"       at 22:00 daily               -> porch on
+rule   "Bedtime"        at 22:00 daily               -> run "Good night"
+rule   "Garden light"   at sunset+1:15               -> garden on
+rule   "Warm morning"   at 05:30 mon-fri             -> heater on, heater off after 45m
+rule   "Warm bathroom"  at 05:30 mon-fri             -> heater on, heater off after 45m
+rule   "Coming home"    at 17:00 mon-fri             -> stairs on
+rule   "Stairs saver"   when stairs on for 3m        -> stairs off
+rule   "Never dark"     when stairs off              -> stairs on after 10s
+rule   "Washer ready"   when washer below 5 W for 3m -> notify "The washer is ready"
+rule   "Guests"         once 2026-12-24 18:00        -> porch on

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Please cite this repository when you use the checker.
+title: "iot-home-lab: rules of a home, a virtual home and a checker for contradictions"
+type: software
+authors:
+  - given-names: Oleh
+    family-names: Kropyva
+version: 1.0.0
+date-released: "2027-01-01"
+license: MIT
+repository-code: https://github.com/hapole0n/iot-home-lab

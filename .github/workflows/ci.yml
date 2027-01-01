@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - name: The example with mistakes must fail, the repaired one must pass
+        run: |
+          if homerules check examples/evening.rules; then exit 1; fi
+          homerules check examples/evening-fixed.rules
+          homerules check examples/class.rules --from 2026-12-01
+      - run: homerules day examples/evening.rules --from 2027-06-18
+      - run: homerules cut examples/evening-fixed.rules garden
