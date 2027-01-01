@@ -228,7 +228,7 @@ def parse(text: str) -> Plan:
     names: set[str] = set()
     for no, raw in enumerate(text.splitlines(), 1):
         line = re.sub(r'#(?=(?:[^"]*"[^"]*")*[^"]*$).*', "", raw).strip()
-        if not line:
+        if not line or line.startswith("#"):
             continue
         word, _, rest = line.partition(" ")
         rest = rest.strip()

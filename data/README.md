@@ -5,7 +5,7 @@ Everything here was read by eye from the screenshots and photos, nothing was exp
 | File | What | Source |
 |---|---|---|
 | `scene_log.csv` | the nine lines of the scene log that are visible | `coursework/screens/r19_dziennik_scen.jpg` |
-| `timeline.csv` | what the application showed at which time | the clock in the corner of 19 screenshots and on the telephone in the photos |
+| `timeline.csv` | what the application showed at which time | the clock in the corner of 18 screenshots and on the telephone in the photos |
 
 The log has no line for switching a relay off, and it goes on above and below the visible part.
 

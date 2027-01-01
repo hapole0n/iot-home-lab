@@ -53,6 +53,10 @@ def test_a_mistake_names_the_line(line, why):
         parse(HEAD + line)
 
 
+def test_a_comment_may_have_one_quotation_mark():
+    assert parse('# a pipe of 5" in the garden\n').rules == []
+
+
 def test_a_rule_can_be_written_back():
     for line in (
         "at 22:00 mon,tue -> a off",

@@ -1,5 +1,5 @@
-# The same flat after the checker: one rule decides about the porch at 22:00, the garden light goes on at least
-# before the night begins, no circle on the stairs, no rule twice.
+# The same flat after the checker: only "Dog walk is over" switches the porch off, at 22:30, the garden light goes on
+# before 22:00 on every day, no circle on the stairs, no rule twice.
 place  Lublin 51.2465 22.5684 Europe/Warsaw
 relay  porch   load 9 W     after-cut last  gap 1 s
 relay  garden  load 9 W     after-cut last  gap 1 s
